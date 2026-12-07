@@ -1,6 +1,7 @@
 # #1529 reader sheets: Team 2's cleaner rules for U+200B and U+202F (Data B)
 
-Thank you for reading. Take the sheet for your language and fill in `label` (and `note` if needed). It
+Thank you for reading. Take the sheet for your language, fill in `label` (and `note` if needed), and attach it on
+[issue #1](https://github.com/keshavamurali/era-v5-lab/issues/1). It
 takes about a minute a row. On a sheet's page, the "Download raw file" button saves it; the download links below do the
 same.
 
@@ -84,9 +85,10 @@ you were unsure about may go to another reader, who won't see your label.
    another cell makes the sheet fail the import check.
 2. In Google Sheets: open the file, fill in the two columns, then **File → Download → Comma-separated values (.csv)**. In
    a text editor or another spreadsheet program: save as CSV, UTF-8.
-3. Name the file with your GitHub handle, for example `db_cards_v1_4_hindi_<your-github-handle>.csv`, and keep it until
-   Keshava posts in G2 how to send it back (coming shortly). With it, give your **GitHub handle** and the **date you read
-   it**: TSAI's harm test records the reader, the date and the sheet's sha256 for each rule.
+3. Name the file with your GitHub handle, for example `db_cards_v1_4_hindi_<your-github-handle>.csv`, and attach it in a
+   comment on [issue #1 of this fork](https://github.com/keshavamurali/era-v5-lab/issues/1) (drag the file into the comment
+   box), with the **date you read it**. GitHub records your handle with the comment: TSAI's harm test records the reader,
+   the date and the sheet's sha256 for each rule.
 
 ## How the result is used
 
