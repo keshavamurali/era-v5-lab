@@ -115,18 +115,19 @@ Evidence on `main`:
 ### Indian-language share and the romanised cap
 
 **The 8% share.** TSAI decided on 16 Nov 2026 that Indian-language text in its own script is a fixed 8% of every
-training batch. The lab has no data selector, so the share holds in each batch, not only on average.
+training batch. TSAI confirmed it at Gate 3 on 21 Nov 2026. The lab has no data selector, so the share holds in each batch,
+not only on average.
 
 **The split across languages.** Data B split the 8% across the Indian languages of corpus v1. Each language gets a
 floor of [number: waiting for TSAI] points of the 8%. The rest is shared in proportion to each language's tokens in
-the cleaned training shards. A split by tokens alone mostly counts packs, not languages. The floor keeps every
-language with clean text in every batch, even a language with only one pack.
+the cleaned training shards. Data B proposed the floor on 16 Nov 2026, on the sample shards. There, a split by tokens
+alone mostly counted packs, not languages. The floor keeps every language with clean text in every batch.
 
-TSAI ruled on the split on 28 Nov 2026. The translated Sangraha packs count inside the 8%. The floor
-stays, as Data B wrote it. Only the packs staged for corpus v1 count. Data B then ran the split again on the corpus v1 training shards,
-on 30 Nov 2026. Every shard file matched the sha256 in its manifest. Hindi gets the largest share, and the other
-languages are close to each other in size. The split counts training shards only, because it is for training
-batches.
+TSAI ruled on the split on 28 Nov 2026. The translated Sangraha packs count inside the 8%. The floor stays, as Data B
+wrote it. Only the packs staged for corpus v1 count. Data B then ran the split again on the corpus v1 training shards,
+on 30 Nov 2026. Every shard file matched the sha256 in its manifest. Hindi gets the largest share. The other languages
+are close to each other in size, so their shares are close to the floor plus an equal part. The split counts training
+shards only, because it is for training batches.
 
 **Romanised text and its cap.** Romanised text is an Indian language written in Latin letters. TSAI capped it at 1% of
 the tokens of each language. The cap is a ceiling, not a target, and no romanised text is created to reach it. TSAI
@@ -136,26 +137,32 @@ also set the rules for the cap:
 - A document counts as romanised when most of its words are romanised. A native-script article with one romanised
   heading stays a native document.
 - When a language is over the cap, the cap drops whole romanised documents, chosen at random with a fixed seed.
-  Nothing is transliterated, and no passage is cut out of a document.
+
+The cap itself transliterates nothing and cuts no passage. Before the cap, the cleaner removes romanised lines from the
+Hindi packs and the Sanskrit FineWeb-2 pack.
 
 **The detector.** To find romanised passages, Data B compared a list of romanised words with IndicLID. IndicLID is a
-published language-identification model for Indian languages. Data B tested both against
-reader labels and against the gold sets. Both readers of every gold document marked it clean, so any flag on one is a
-false alarm. The word list flagged no gold document, and IndicLID flagged some. So Data B chose the word list, as TSAI's
-rule asks. Every setting of IndicLID that Data B tried flagged at least one gold document.
+published language-identification model for Indian languages. Data B tested both against reader labels and against
+the gold sets. Both readers of every gold document marked it clean, so any flag on one is a false alarm. The word list
+flagged no gold document. IndicLID flagged some gold documents as containing romanised text. Every setting of IndicLID
+that Data B tried did the same. So Data B chose the word list, as TSAI's rule asks. At the cap's level, where most
+words must be romanised, neither tool flagged a gold document.
 
 **The cap on corpus v1.** Data B ran the detector over every Indian-language training shard of corpus v1. It found
 [number: waiting for TSAI] romanised documents. No language came near the cap, so the cap dropped no document. Few
-romanised documents are expected: each pack is a one-language part of its source, chosen by language labels upstream.
-The cap guards against sources that the lab adds later.
+romanised documents are expected. Each pack is a one-language part of its source, chosen by language labels upstream,
+and the cleaner removes romanised lines first. The cap guards against sources that the lab adds later.
 
 The same run labels every document. The labels are native, code-mixed with English, mostly English, other text in
-Latin letters, and romanised. The labels drop nothing: they record each document's class, with ids and counts only. Text mixed with
-English is [number: waiting for TSAI] of the Indian-language tokens.
+Latin letters, and romanised. The labels drop nothing: they record each document's class, with ids and counts only.
+Documents labelled code-mixed hold [number: waiting for TSAI] of the Indian-language tokens. Data B set the threshold
+for this label, and TSAI has no rule for code-mixed text.
 
 **What the checks do not show.** The word list misses romanised words that are not on it, so the romanised counts are
-a lower bound. No test document was mostly romanised, so the detector's recall at the cap's level is not measured. The
-code-mixing count sees only English in Latin letters. It does not count English words written in an Indian script.
+a lower bound. On the reader labels, the word list finds [number: waiting for TSAI] of the documents that contain
+romanised text. The readers marked any romanised text, not mostly romanised documents. Neither tool found a mostly
+romanised test document. So the detector's recall at the cap's level is not measured. The code-mixing count sees only
+English in Latin letters. It does not count English words written in an Indian script.
 
 Evidence on `main`:
 
@@ -165,6 +172,7 @@ Evidence on `main`:
   corpus v1.
 - `teams/02-data-b/romanised/romanised_policy_v1.md`: how romanised Indian-language text is measured, and TSAI's cap.
 - `teams/02-data-b/romanised/eval_v2.md`: the romanised detector tested against reader labels.
+- `teams/02-data-b/romanised/eval_v2_indiclid_variants.md`: the settings of IndicLID that Data B tried.
 - `teams/02-data-b/romanised/romanised_cap_v3.md` and `romanised_cap_corpus_v1.md`: the cap and code-mixing on the
   corpus v1 Indic shards.
 
@@ -197,7 +205,7 @@ Evidence on `main`:
 | Sources and language checks | Data B | `teams/02-data-b/supply/` | Data B: pending |
 | Cleaning rules and reader checks | Data B | `teams/02-data-b/indic_rules/`, `filters/`, `audit/` | Data B: pending |
 | Script safety | Data B | `teams/02-data-b/filters/README.md` | Data B: pending |
-| Indian-language share and the romanised cap | Data B, Evaluation | `teams/02-data-b/mix/`, `romanised/` | Data B and Evaluation: pending |
+| Indian-language share and the romanised cap | Data B, Evaluation | `teams/02-data-b/mix/`, `romanised/` | Data B: pending; Evaluation: OK |
 | Code-adjacent text | Data B | `teams/02-data-b/model_card/` | Data B: pending |
 | Limitations | Data B | `teams/02-data-b/supply/new_langs_v1.md` | Data B: pending |
 
